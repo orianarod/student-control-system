@@ -1,5 +1,3 @@
-import validations
-
 #design and print menu layout
 def display_menu():
     #printing top border of the menu
@@ -32,7 +30,6 @@ def select_option():
         
         except ValueError as error:
             print(error)
-
 
 
 def main():
