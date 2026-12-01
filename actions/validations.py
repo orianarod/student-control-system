@@ -53,12 +53,10 @@ def student_exists(student_records,full_name,section):
     
     try:
         for student in student_records:
-            print(student['full_name']+' '+student['section'])
-            print(full_name==student['full_name'] and section==student['section'])
             if (student['full_name']==full_name and student['section']==section):
-                raise ValueError('Student {full_name} already exists in section {section}.')
+                raise ValueError(f'Student {full_name} already exists in section {section}.')
     except ValueError as error:
-        return error
+        raise error
 
 
 def is_yes():
