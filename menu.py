@@ -32,9 +32,7 @@ def select_option():
             print(error)
 
 
-def main():
+def menu():
     display_menu()
-    print(select_option())
+    return select_option()
 
-if __name__=="__main__":
-    main() 
