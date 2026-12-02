@@ -23,11 +23,10 @@ def is_name_valid():
     while True:
         try:
             full_name=input(f'{'':>5}Full name: ').strip().upper()
-
             if not full_name:
                 raise ValueError("Name must not be blank.")
             if not re.match(pattern, full_name):
-                raise ValueError("Name must not contain numbers.")
+                raise ValueError("Name format must include First Name and last name and must not contain numbers or special characters.")
             return full_name
         except ValueError as error:
             print(error)

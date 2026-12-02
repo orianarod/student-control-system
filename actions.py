@@ -1,4 +1,5 @@
-import actions.validations 
+import validations 
+from data import export_data_to_csv
 
 ##adds more students to the existing school records
 def add_new_students(student_records):
@@ -10,13 +11,13 @@ def add_new_students(student_records):
 
         try:
             print(f'Provide information for student...')
-            student_data['full_name']=actions.validations.is_name_valid()
-            student_data['section']=actions.validations.is_section_valid()
-            actions.validations.student_exists(student_records, student_data['full_name'], student_data['section'])
-            student_data['spanish']=actions.validations.grade_value('Spanish')
-            student_data['english']=actions.validations.grade_value('English')
-            student_data['social_sciences']=actions.validations.grade_value('Social Sciences')
-            student_data['science']=actions.validations.grade_value('Science')
+            student_data['full_name']=validations.is_name_valid()
+            student_data['section']=validations.is_section_valid()
+            validations.student_exists(student_records, student_data['full_name'], student_data['section'])
+            student_data['spanish']=validations.grade_value('Spanish')
+            student_data['english']=validations.grade_value('English')
+            student_data['social_sciences']=validations.grade_value('Social Sciences')
+            student_data['science']=validations.grade_value('Science')
             student_data['gpa']=(student_data['spanish']+student_data['english']+student_data['social_sciences']+student_data['science'])/4
             student_records.append(student_data)
 
@@ -25,7 +26,7 @@ def add_new_students(student_records):
             continue
         
         print('Would you like to add another student?')
-        add_new_student=actions.validations.is_yes()
+        add_new_student=validations.is_yes()
 
     return student_records
 
@@ -45,4 +46,11 @@ def display_students_info(student_records):
     print(f"└{'─'*75}┘")
 
 #def show_top_three():
+
+def exit_system(student_records):
+    export_data_to_csv(student_records,'close_program')
+    print('Saving changes...')
+    print('Exiting...')
+    print('Bye!')
+    exit()
 
