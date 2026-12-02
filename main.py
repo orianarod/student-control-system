@@ -17,10 +17,14 @@ def main():
                     student_records=actions.add_new_students(student_records)
                 case 2: ## display students
                     actions.display_students_info(student_records)
-                #case 3: ## show top 3
-                #case 4: ## show students gpa
-                #case 5: ## show students who failed
-                #case 6: ## remove students
+                case 3: ## show top 3
+                    actions.show_top_three(student_records)
+                case 4: ## show students gpa
+                    actions.display_students_info(student_records, True)
+                case 5: ## show students who failed
+                    actions.show_failed_students(student_records)
+                case 6: ## remove students
+                    student_records=actions.remove_student(student_records)
                 case 7: ##export students data to file
                     data.export_data_to_csv(student_records,'user_request')
                 case 8: ##import data from csv file

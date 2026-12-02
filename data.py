@@ -52,11 +52,23 @@ def export_data_to_csv(student_records, operation):
 
     print(f"Current data has been saved to {file_path}")
 
+
 def import_data_from_csv(operation):
+    student_records=[]
+    float_fields=["spanish", "english", "social_sciences", "science","gpa"]
+    
     if operation=='user_request': ##allows to load the data from the program init file or from other file specified by the user
         file_path=get_file_path('import')
     else:
         file_path='students_data_init.csv'
+    
     with open(file_path, 'r', encoding='UTF-8') as csv_file:
-        student_records=list(csv.DictReader(csv_file))
+        file_reader=csv.DictReader(csv_file)
+
+        for row in file_reader:
+            for field in float_fields:
+                row[field]=float(row[field])
+
+            student_records.append(row)
+
     return student_records
