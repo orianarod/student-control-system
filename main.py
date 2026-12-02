@@ -1,4 +1,4 @@
-import data, menu, actions, validations
+import data, menu, actions
 from pathlib import Path
 
 def main():
