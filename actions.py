@@ -80,10 +80,10 @@ def show_failed_students(student_records):
     for student in student_records:
         for subject in subjects:
             if student[subject] < 60:
+                if student not in failed_students:
+                    print(f'{student['full_name']} failed: ')
+                print(f'{subject:>5}: {student[subject]}')
                 failed_students.append(student)
-                break
-
-    display_students_info(failed_students,True)
 
 def remove_student(student_records):
     students_in_section=[]
