@@ -6,7 +6,7 @@ import re
 def grade_value(subject):
     while True:
         try:
-            grade=int(input(f'{subject:>5} grade: ').strip())
+            grade=float(input(f'{subject:>5} grade: ').strip())
 
             if grade<0 or grade>100:
                 raise ValueError('Grades must be numbers between 0 and 100.')
@@ -30,6 +30,12 @@ def is_name_valid():
             return full_name
         except ValueError as error:
             print(error)
+            print("Would you like to go back to the menu?")
+
+            if is_yes():
+                raise ValueError("User cancelled operation")
+
+            
 
 #Validates that the section has a valid format
 #prompts the user until an admissible value is added.
@@ -71,6 +77,5 @@ def is_yes():
                 raise ValueError('Enter Y for YES or N for NO.')
         except ValueError as error:
             print(error)
-
 
 

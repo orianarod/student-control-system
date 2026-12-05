@@ -29,6 +29,14 @@ def get_file_path(data_operation):
         except ValueError as error:
             print(error)
 
+            print('Would you like to go back to the menu?')
+
+            if is_yes():
+                print('Going back to menu...')
+                break
+            else:
+                print('Try again:')
+
         except FileExistsError as error:
             print(f'{error} Would you like to overwrite it?')
 
@@ -38,37 +46,47 @@ def get_file_path(data_operation):
                 return file_path            
 
 
-def export_data_to_csv(student_records, operation):
-    if operation=='user_request': ## allows to save user specific files in a different path from the program init file
-        file_path=get_file_path('export')
-    else:
-        file_path='students_data_init.csv'
+def export_data_to_csv(student_records):
 
-    with open(file_path, 'w', encoding='UTF-8',newline='') as csv_file:
-        headers=student_records[0].keys()
-        writer=csv.DictWriter(csv_file, fieldnames=headers)
-        writer.writeheader()
-        writer.writerows(student_records)
+    try:
+        if len(student_records)==0:
+            raise ValueError('No data available to be saved. System is empty.')
 
-    print(f"Current data has been saved to {file_path}")
-
-
-def import_data_from_csv(operation):
-    student_records=[]
-    float_fields=["spanish", "english", "social_sciences", "science","gpa"]
+        file_path=get_file_path('export')  
+        
+        with open(file_path, 'w', encoding='UTF-8',newline='') as csv_file:
+            headers=student_records[0].keys()
+            writer=csv.DictWriter(csv_file, fieldnames=headers)
+            writer.writeheader()
+            writer.writerows(student_records)
+            print(f"Current data has been saved to {file_path}")
     
-    if operation=='user_request': ##allows to load the data from the program init file or from other file specified by the user
+    except ValueError as error:
+            print(error)
+
+    
+
+
+def import_data_from_csv():
+
+    try:
+        student_records=[]
+        float_fields=["spanish", "english", "social_sciences", "science","gpa"]
+    
         file_path=get_file_path('import')
-    else:
-        file_path='students_data_init.csv'
     
-    with open(file_path, 'r', encoding='UTF-8') as csv_file:
-        file_reader=csv.DictReader(csv_file)
+        with open(file_path, 'r', encoding='UTF-8') as csv_file:
+            file_reader=csv.DictReader(csv_file)
 
-        for row in file_reader:
-            for field in float_fields:
-                row[field]=float(row[field])
+            for row in file_reader:
+                for field in float_fields:
+                    row[field]=float(row[field])
 
-            student_records.append(row)
+                student_records.append(row)
+        print(f'Data has been imported from {file_path}')
+        return student_records
 
-    return student_records
+    except TypeError:
+        return []
+
+

@@ -28,7 +28,6 @@ def add_new_students(student_records):
         print('Would you like to add another student?')
         add_new_student=validations.is_yes()
 
-    export_data_to_csv(student_records,"saving_new_records")
     return student_records
 
 def display_students_info(student_records, show_gpa=False):
@@ -73,6 +72,29 @@ def show_top_three(student_records):
 
     display_students_info(top_three,True)
 
+
+def show_gpa(student_records):
+    gpa_sum=0
+
+    try:
+        print(f'┌{'─'*20}┬{'─'*10}┬{'─'*10}┐')
+        print(f"│{'NAME':^20}│{'SECT':^10}│{'GPA':^10}│")
+
+        for student in student_records:
+            print(f"│{student['full_name']:^20}│{student['section']:^10}│{student['gpa']:^10}│")
+            gpa_sum+=student['gpa']
+
+        global_gpa=gpa_sum/len(student_records)
+        print(f'├{'─'*20}┼{'─'*10}┴{'─'*10}┤')
+        print(f'│{'GLOBAL GPA':^20}│{global_gpa:^21}│')
+        print(f"└{'─'*20}┴{'─'*21}┘")
+
+    except ZeroDivisionError:
+        print(f"└{'─'*20}┴{'─'*10}┴{'─'*10}┘")
+        print('The system is empty. Global GPA calculation is not possible')
+
+
+
 def show_failed_students(student_records):
     subjects=["spanish","english","social_sciences","science"]
     failed_students=[]
@@ -85,55 +107,70 @@ def show_failed_students(student_records):
                 print(f'{subject:>5}: {student[subject]}')
                 failed_students.append(student)
 
+    if len(failed_students)==0:
+        print('All the students passed every subject')
+
+
 def remove_student(student_records):
-    students_in_section=[]
-    search_data=[]
 
-    print('Provide the section of the student you would like to remove.')
-    section=validations.is_section_valid()
-
-    print(f'\n Students in section {section}:')
-
-    for index, student in enumerate(student_records):
-        if section==student['section']:
-            student_search_data={'list_index': index, 'full_name': student['full_name']}
-            search_data.append(student_search_data)
-            students_in_section.append(student['full_name'])
-            print(student['full_name'])
-
-    if len(students_in_section)==0:
-        print(f"No students in section {section}.")
-    else:
-        print('Provide the Full Name of the student you would like to remove.')
-        student_name=validations.is_name_valid()
-
-        if student_name in students_in_section:
-            print('Student deleting action is permanent.')
-            print(f'Are you sure of removing student {student_name} from section {section} from the system?')
-            remove_student=validations.is_yes()
-
-            if remove_student:
-                for student_search_info in search_data:
-                    if student_name==student_search_info['full_name']:
-                        student_records.pop(student_search_info['list_index'])
-                export_data_to_csv(student_records, "deleting_student")
-                print(f"{student_name} from section {section} has been permanently deleted from the system.")
-                return student_records
-
-            else:
-                print("Deleting action has been cancelled")
+    try:
+        if len(student_records)==0:
+            raise ValueError('No students in the system')
         
+        students_in_section=[]
+        search_data=[]
+
+        print('Provide the section of the student you would like to remove.')
+        section=validations.is_section_valid()
+
+        print(f'\n Students in section {section}:')
+
+        for index, student in enumerate(student_records):
+            if section==student['section']:
+                student_search_data={'list_index': index, 'full_name': student['full_name']}
+                search_data.append(student_search_data)
+                students_in_section.append(student['full_name'])
+                print(student['full_name'])
+
+        if len(students_in_section)==0:
+            print(f"No students in section {section}.")
         else:
-            print(f'Student {student_name} does not exist in section {section}')
+            print('Provide the Full Name of the student you would like to remove.')
+            student_name=validations.is_name_valid()
 
-        return student_records
+            if student_name in students_in_section:
+                print('Student deleting action is permanent.')
+                print(f'Are you sure of removing student {student_name} from section {section} from the system?')
+                remove_student=validations.is_yes()
 
+                if remove_student:
+                    for student_search_info in search_data:
+                        if student_name==student_search_info['full_name']:
+                            student_records.pop(student_search_info['list_index'])
+                    export_data_to_csv(student_records, "deleting_student")
+                    print(f"{student_name} from section {section} has been permanently deleted from the system.")
+                    return student_records
 
+                else:
+                    print("Deleting action has been cancelled")
+        
+            else:
+                print(f'Student {student_name} does not exist in section {section}')
+
+            return student_records
+
+    except ValueError as error:
+        print(error)
 
 
 def exit_system(student_records):
-    export_data_to_csv(student_records,'close_program')
-    print('Saving changes...')
+    print('Would you like to save the data?')
+    save=validations.is_yes()
+    
+    if save:
+        export_data_to_csv(student_records)
+        print('Saving changes...')
+
     print('Exiting...')
     print('Bye!')
     exit()

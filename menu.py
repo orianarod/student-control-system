@@ -1,3 +1,5 @@
+import data, actions
+
 #design and print menu layout
 def display_menu():
     #printing top border of the menu
@@ -31,8 +33,39 @@ def select_option():
         except ValueError as error:
             print(error)
 
-
 def menu():
-    display_menu()
-    return select_option()
+    
+    student_records=[]    
+
+    try:
+        while True:        
+
+            display_menu()
+            option=select_option()
+
+            match option:
+                case 1: ## add students
+                    student_records=actions.add_new_students(student_records)
+                case 2: ## display students
+                    actions.display_students_info(student_records)
+                case 3: ## show top 3
+                    actions.show_top_three(student_records)
+                case 4: ## show students gpa
+                    actions.show_gpa(student_records)
+                case 5: ## show students who failed
+                    actions.show_failed_students(student_records)
+                case 6: ## remove students
+                    student_records=actions.remove_student(student_records)
+                case 7: ##export students data to file
+                    data.export_data_to_csv(student_records)
+                case 8: ##import data from csv file
+                    student_records=data.import_data_from_csv()
+                case 9:
+                    actions.exit_system(student_records)
+
+            if option in [2,3,4,5,6]:
+                input("Press enter to continue to menu...")
+
+    except Exception as error:
+            actions.exit_system()
 
