@@ -30,15 +30,18 @@ The application follows a modular design that separates user interaction, busine
 
 ## Project Structure
 
-```text
 student-control-system/
+├── screenshots/
+│   ├── main-menu.png
+│   ├── student-records.png
+│   ├── top-three.png
+│   └── academic-averages.png
 ├── main.py
 ├── menu.py
 ├── actions.py
 ├── data.py
 ├── validations.py
 └── README.md
-```
 
 | Module | Responsibility |
 |---|---|
@@ -47,6 +50,26 @@ student-control-system/
 | `actions.py` | Student management and academic calculations |
 | `data.py` | CSV import, export, and file management |
 | `validations.py` | Input validation and duplicate detection |
+
+
+## Screenshots
+
+### Main Menu
+
+![Main Menu](screenshots/main-menu.png)
+
+### Student Records
+
+![Student Records](screenshots/student-records.png)
+
+### Top Three Students
+
+![Top Three Students](screenshots/top-three.png)
+
+### Academic Averages
+
+![Academic Averages](screenshots/academic-averages.png)
+
 
 ## Getting Started
 
@@ -97,14 +120,6 @@ This project demonstrates practical application of:
 - Input validation using regular expressions.
 - Data processing, sorting, and filtering.
 - Command-line interface development.
-
-## Future Improvements
-
-- Implement automated unit tests.
-- Improve exception handling and edge-case coverage.
-- Add cross-platform file management.
-- Implement database-backed storage.
-- Develop a graphical or web-based user interface.
 
 ## Author
 
