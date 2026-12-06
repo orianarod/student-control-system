@@ -67,7 +67,10 @@ def export_data_to_csv(student_records):
     
 
 
-def import_data_from_csv(student_records=[]):
+def import_data_from_csv(append,student_records=[]):
+
+    if append==False:
+        student_records=[]
 
     try:
         float_fields=["spanish", "english", "social_sciences", "science","gpa"]

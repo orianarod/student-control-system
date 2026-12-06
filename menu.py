@@ -63,9 +63,9 @@ def menu():
                     print('Would you like to append the data to the existing data?')
                     print('If you choose N any unsaved record will be removed')
                     if is_yes():
-                        student_records=data.import_data_from_csv(student_records)
+                        student_records=data.import_data_from_csv(True,student_records)
                     else:
-                        student_records=data.import_data_from_csv()
+                        student_records=data.import_data_from_csv(False)
                 case 9:
                     actions.exit_system(student_records)
 
