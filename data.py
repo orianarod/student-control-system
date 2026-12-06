@@ -1,6 +1,6 @@
 import csv, re
 from pathlib import Path
-from validations import is_yes
+from validations import is_yes, student_exists
 
 # Prompts the user to give a name to the file and creates and returns to full file path
 def get_file_path(data_operation):
@@ -67,10 +67,9 @@ def export_data_to_csv(student_records):
     
 
 
-def import_data_from_csv():
+def import_data_from_csv(student_records=[]):
 
     try:
-        student_records=[]
         float_fields=["spanish", "english", "social_sciences", "science","gpa"]
     
         file_path=get_file_path('import')
@@ -82,7 +81,9 @@ def import_data_from_csv():
                 for field in float_fields:
                     row[field]=float(row[field])
 
-                student_records.append(row)
+                if not student_exists(student_records, row['full_name'], row['section'],True):
+                    student_records.append(row)
+
         print(f'Data has been imported from {file_path}')
         return student_records
 

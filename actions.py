@@ -23,8 +23,8 @@ def add_new_students(student_records):
 
         except ValueError as error :
             print(f'{error} Student information will not be saved, please try again.')
-            continue
-        
+
+
         print('Would you like to add another student?')
         add_new_student=validations.is_yes()
 

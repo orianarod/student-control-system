@@ -1,4 +1,5 @@
 import data, actions
+from validations import is_yes
 
 #design and print menu layout
 def display_menu():
@@ -59,7 +60,12 @@ def menu():
                 case 7: ##export students data to file
                     data.export_data_to_csv(student_records)
                 case 8: ##import data from csv file
-                    student_records=data.import_data_from_csv()
+                    print('Would you like to append the data to the existing data?')
+                    print('If you choose N any unsaved record will be removed')
+                    if is_yes():
+                        student_records=data.import_data_from_csv(student_records)
+                    else:
+                        student_records=data.import_data_from_csv()
                 case 9:
                     actions.exit_system(student_records)
 
