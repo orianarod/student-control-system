@@ -147,9 +147,7 @@ def remove_student(student_records):
                     for student_search_info in search_data:
                         if student_name==student_search_info['full_name']:
                             student_records.pop(student_search_info['list_index'])
-                    export_data_to_csv(student_records, "deleting_student")
                     print(f"{student_name} from section {section} has been permanently deleted from the system.")
-                    return student_records
 
                 else:
                     print("Deleting action has been cancelled")
@@ -157,7 +155,7 @@ def remove_student(student_records):
             else:
                 print(f'Student {student_name} does not exist in section {section}')
 
-            return student_records
+        return student_records
 
     except ValueError as error:
         print(error)

@@ -73,5 +73,5 @@ def menu():
                 input("Press enter to continue to menu...")
 
     except Exception as error:
-            actions.exit_system()
+            actions.exit_system(student_records)
 
