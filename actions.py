@@ -159,6 +159,7 @@ def remove_student(student_records):
 
     except ValueError as error:
         print(error)
+        return student_records
 
 
 def exit_system(student_records):
